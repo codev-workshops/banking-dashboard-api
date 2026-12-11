@@ -102,7 +102,10 @@ image or manifests.
 `deploy/values-ci.yaml` points only the kind run at the disposable PostgreSQL
 Deployment in `deploy/kind-deps/`. This isolated test database uses trust
 authentication and ephemeral storage; never use it for a real environment.
-`deploy/kind-secrets.env` contains a synthetic app-side value only. The kind smoke
+`deploy/kind-secrets.env` references `KIND_DB_PASSWORD` for the app-side Secret.
+If your tooling expands environment references, set `KIND_DB_PASSWORD` in its
+environment (see `.env.example`). Kind also works with the literal reference
+because the disposable database does not validate passwords. The kind smoke
 checks health, schema introspection and OpenAPI without needing production data.
 
 `GET /health` is the Actuator readiness group: it returns 200 only when the app
